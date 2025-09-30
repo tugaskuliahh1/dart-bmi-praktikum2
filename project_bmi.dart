@@ -5,6 +5,7 @@ void main() {
     stdout.writeln("\n=== MENU PRAKTIKUM DART ===");
     stdout.writeln("1. Hitung BMI");
     stdout.writeln("2. Konversi Suhu");
+    stdout.writeln("3. Konversi Mata Uang");
     stdout.writeln("0. Keluar");
     stdout.write("Pilih menu: ");
     String? pilihan = stdin.readLineSync();
@@ -15,6 +16,9 @@ void main() {
         break;
       case "2":
         konversiSuhu();
+        break;
+      case "3":
+        konversiUang();
         break;
       case "0":
         stdout.writeln("Terima kasih, program selesai.");
@@ -49,6 +53,23 @@ void konversiSuhu() {
   double kelvin = celsius + 273.15;
   stdout.writeln("$celsius °C = ${fahrenheit.toStringAsFixed(2)} °F");
   stdout.writeln("$celsius °C = ${kelvin.toStringAsFixed(2)} K");
+}
+
+// ===== Program Konversi Mata Uang =====
+void konversiUang() {
+  double rupiah = _readPositiveDouble("Masukkan jumlah Rupiah: ");
+  double kursUsd = 15500;
+  double kursEur = 17000;
+
+  double usd = rupiah / kursUsd;
+  double eur = rupiah / kursEur;
+
+  stdout.writeln(
+    "Rp${rupiah.toStringAsFixed(0)} = ${usd.toStringAsFixed(2)} USD",
+  );
+  stdout.writeln(
+    "Rp${rupiah.toStringAsFixed(0)} = ${eur.toStringAsFixed(2)} EUR",
+  );
 }
 
 // ===== Fungsi Input =====
