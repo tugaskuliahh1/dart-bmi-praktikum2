@@ -1,24 +1,38 @@
 import 'dart:io';
 
 void main() {
-  stdout.writeln("=== Program Penghitung BMI ===");
-  double berat = _readPositiveDouble("Masukkan berat badan (kg): ");
-  double tinggi = _readPositiveDouble("Masukkan tinggi badan (cm): ");
-  double tinggiM = tinggi / 100;
-  double bmi = berat / (tinggiM * tinggiM);
+  while (true) {
+    stdout.writeln("\n=== MENU PRAKTIKUM DART ===");
+    stdout.writeln("1. Hitung BMI");
+    stdout.writeln("2. Konversi Suhu");
+    stdout.writeln("0. Keluar");
+    stdout.write("Pilih menu: ");
+    String? pilihan = stdin.readLineSync();
 
-  stdout.writeln("BMI = ${bmi.toStringAsFixed(2)}");
-  stdout.writeln("Kategori: ${_kategoriBMI(bmi)}");
+    switch (pilihan) {
+      case "1":
+        hitungBMI();
+        break;
+      case "2":
+        konversiSuhu();
+        break;
+      case "0":
+        stdout.writeln("Terima kasih, program selesai.");
+        return;
+      default:
+        stdout.writeln("Pilihan tidak valid.");
+    }
+  }
 }
 
-double _readPositiveDouble(String prompt) {
-  while (true) {
-    stdout.write(prompt);
-    String? input = stdin.readLineSync();
-    double? val = double.tryParse(input ?? "");
-    if (val != null && val > 0) return val;
-    stdout.writeln("Input tidak valid, coba lagi.");
-  }
+// ===== Program BMI =====
+void hitungBMI() {
+  double berat = _readPositiveDouble("Masukkan berat (kg): ");
+  double tinggi = _readPositiveDouble("Masukkan tinggi (cm): ");
+  double tinggiM = tinggi / 100;
+  double bmi = berat / (tinggiM * tinggiM);
+  stdout.writeln("BMI = ${bmi.toStringAsFixed(2)}");
+  stdout.writeln("Kategori: ${_kategoriBMI(bmi)}");
 }
 
 String _kategoriBMI(double bmi) {
@@ -26,4 +40,24 @@ String _kategoriBMI(double bmi) {
   if (bmi < 25) return "Normal";
   if (bmi < 30) return "Overweight";
   return "Obesitas";
+}
+
+// ===== Program Konversi Suhu =====
+void konversiSuhu() {
+  double celsius = _readPositiveDouble("Masukkan suhu (°C): ");
+  double fahrenheit = (celsius * 9 / 5) + 32;
+  double kelvin = celsius + 273.15;
+  stdout.writeln("$celsius °C = ${fahrenheit.toStringAsFixed(2)} °F");
+  stdout.writeln("$celsius °C = ${kelvin.toStringAsFixed(2)} K");
+}
+
+// ===== Fungsi Input =====
+double _readPositiveDouble(String prompt) {
+  while (true) {
+    stdout.write(prompt);
+    String? input = stdin.readLineSync();
+    double? val = double.tryParse(input ?? "");
+    if (val != null && val > 0) return val;
+    stdout.writeln("Input tidak valid.");
+  }
 }
